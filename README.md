@@ -73,14 +73,3 @@ Review dependency and Docker image updates in a branch and run `composer check` 
 `compose.prod.yaml` is a deployment starting point, not a self-contained production image. It bind-mounts the app, so prepare production Composer dependencies and built assets before starting it. Use a production `.env` with your real HTTPS URL, database and mail settings, and `SESSION_SECURE_COOKIE=true`.
 
 Already have a Laravel app? [Install Laravel Hotwire](https://hotwire.emaia.dev/installation) rather than overlaying the starter.
-
-### Work on the starter source
-
-In a clone of [`laravel-hotwire-starter-source`](https://github.com/emaia/laravel-hotwire-starter-source), use Git and Python 3.10+:
-
-| Goal                                                 | Command                                          |
-| ---------------------------------------------------- | ------------------------------------------------ |
-| Restore the pinned Laravel skeleton in this checkout | `python3 tools/starter/build.py bootstrap`       |
-| Assemble an independent app in a new directory       | `python3 tools/starter/build.py build ../my-app` |
-
-The Laravel skeleton pin is in `tools/starter/upstream.json`. Update Hotwire-managed frontend dependencies alongside the Hotwire package, not as isolated version bumps.

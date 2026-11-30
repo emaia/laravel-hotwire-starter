@@ -72,6 +72,78 @@ test('login authenticates a regular account without confirming password freshnes
     expect(session('auth.password_confirmed_at'))->toBeNull();
 });
 
+test('a prefetched link does not replace the page that required sign-in', function (string $header): void {
+    $user = User::factory()->create();
+
+    $this->get(route('account.profile.edit'))->assertRedirectToRoute('login');
+    $this->get(route('dashboard'), [$header => 'prefetch'])->assertRedirectToRoute('login');
+
+    $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+        ->assertRedirect(route('account.profile.edit'));
+})->with([
+    'Turbo' => 'X-Sec-Purpose',
+    'browser' => 'Sec-Purpose',
+    'Purpose' => 'Purpose',
+    'Firefox' => 'X-Moz',
+]);
+
+test('a prefetched link does not choose the destination after signing in', function (): void {
+    $user = User::factory()->create();
+
+    $this->get(route('account.profile.edit'), ['X-Sec-Purpose' => 'prefetch'])->assertRedirectToRoute('login');
+    expect(session()->has('url.intended'))->toBeFalse();
+
+    $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+        ->assertRedirect('/dashboard');
+});
+
+test('a prefetched security link does not choose the destination after password confirmation', function (): void {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->withSession(['auth_version' => $user->auth_version])
+        ->get(route('two-factor.settings'), ['X-Sec-Purpose' => 'prefetch'])
+        ->assertRedirectToRoute('password.confirm');
+
+    expect(session()->has('url.intended'))->toBeFalse();
+});
+
+test('a browser prefetch does not create an intended URL', function (string $header): void {
+    $this->get(route('account.profile.edit'), [$header => 'prefetch'])
+        ->assertRedirectToRoute('login')
+        ->assertSessionMissing('url.intended');
+})->with(['Purpose' => 'Purpose', 'Firefox' => 'X-Moz']);
+
+test('prefetch headers with mixed case or parameters preserve the intended URL', function (string $header, string $value): void {
+    $this->withSession(['url.intended' => route('account.profile.edit')])
+        ->get(route('dashboard'), [$header => $value])
+        ->assertRedirectToRoute('login')
+        ->assertSessionHas('url.intended', route('account.profile.edit'));
+})->with([
+    'Turbo mixed case' => ['X-Sec-Purpose', 'Prefetch'],
+    'browser prerender' => ['Sec-Purpose', 'prefetch;prerender'],
+]);
+
+test('a prefetched security link preserves the destination awaiting password confirmation', function (): void {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->withSession([
+        'auth_version' => $user->auth_version,
+        'url.intended' => route('two-factor.recovery'),
+    ])->get(route('two-factor.settings'), ['X-Sec-Purpose' => 'prefetch'])
+        ->assertRedirectToRoute('password.confirm')
+        ->assertSessionHas('url.intended', route('two-factor.recovery'));
+});
+
+test('ordinary navigation still records the intended URL', function (array $headers): void {
+    $this->withSession(['url.intended' => route('account.profile.edit')])
+        ->get(route('dashboard'), $headers)
+        ->assertRedirectToRoute('login')
+        ->assertSessionHas('url.intended', route('dashboard'));
+})->with([
+    'no purpose header' => [[]],
+    'non-prefetch purpose' => [['Sec-Purpose' => 'navigate']],
+]);
+
 test('invalid credentials do not authenticate an account', function (): void {
     $user = User::factory()->create();
 
