@@ -44,6 +44,26 @@ test('unverified users see a localized notice with profile correction and logout
         ->assertHeader('Cache-Control', 'no-store, private');
 });
 
+test('a prefetched verified page does not choose the destination after email verification', function (): void {
+    $user = User::factory()->unverified()->create();
+
+    $this->actingAs($user)->withSession(['auth_version' => $user->auth_version])
+        ->get(route('dashboard'), ['X-Sec-Purpose' => 'prefetch'])
+        ->assertRedirectToRoute('verification.notice')
+        ->assertSessionMissing('url.intended');
+});
+
+test('a prefetched verified page preserves the existing intended URL', function (): void {
+    $user = User::factory()->unverified()->create();
+
+    $this->actingAs($user)->withSession([
+        'auth_version' => $user->auth_version,
+        'url.intended' => route('account.profile.edit'),
+    ])->get(route('dashboard'), ['X-Sec-Purpose' => 'prefetch'])
+        ->assertRedirectToRoute('verification.notice')
+        ->assertSessionHas('url.intended', route('account.profile.edit'));
+});
+
 test('a valid signed link verifies the current user and dispatches the event', function (): void {
     $user = User::factory()->unverified()->create();
     Event::fake([Verified::class]);

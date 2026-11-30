@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Middleware\EnsureCurrentUserAccess;
+use App\Http\Middleware\PreserveIntendedUrlDuringPrefetch;
 use App\Http\Middleware\ProtectAuthentication;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -21,7 +23,13 @@ return Application::configure(basePath: dirname(__DIR__))
                 | Request::HEADER_X_FORWARDED_HOST
                 | Request::HEADER_X_FORWARDED_PROTO,
         );
-        $middleware->web(append: [EnsureCurrentUserAccess::class, ProtectAuthentication::class]);
+        $middleware->web(append: [
+            EnsureCurrentUserAccess::class,
+            ProtectAuthentication::class,
+            PreserveIntendedUrlDuringPrefetch::class,
+        ]);
+        // Authentication is sorted ahead of other web middleware, so the prefetch guard must be too.
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, PreserveIntendedUrlDuringPrefetch::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontFlash(['code', 'recovery_code', 'two_factor_secret', 'two_factor_recovery_codes']);
