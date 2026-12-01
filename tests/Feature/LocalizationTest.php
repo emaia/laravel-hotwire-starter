@@ -7,9 +7,18 @@ use Illuminate\Support\Facades\Validator;
 
 uses(LazilyRefreshDatabase::class);
 
-test('the starter defaults to Brazilian Portuguese with English fallback', function (): void {
-    expect(config('app.locale'))->toBe('pt_BR');
+test('the starter defaults to English with English fallback', function (): void {
+    expect(config('app.locale'))->toBe('en');
     expect(config('app.fallback_locale'))->toBe('en');
+
+    $this->get(route('login'))->assertOk()
+        ->assertSee('lang="en"', false)
+        ->assertSee('Log in to your account')->assertSee('Forgot your password?')
+        ->assertDontSee('Entrar na sua conta');
+});
+
+test('Brazilian Portuguese remains available when selected', function (): void {
+    app()->setLocale('pt_BR');
 
     $this->get(route('login'))->assertOk()
         ->assertSee('lang="pt-BR"', false)
