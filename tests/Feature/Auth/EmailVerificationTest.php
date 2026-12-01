@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\URL;
 uses(LazilyRefreshDatabase::class);
 
 test('verification mail is localized and keeps the signed verification URL', function (): void {
+    app()->setLocale('pt_BR');
     $user = User::factory()->unverified()->create();
 
     $mail = (new VerifyEmail)->toMail($user);
@@ -35,6 +36,7 @@ test('registration sends verification without marking the new email as verified'
 });
 
 test('unverified users see a localized notice with profile correction and logout', function (): void {
+    app()->setLocale('pt_BR');
     $user = User::factory()->unverified()->create();
 
     $this->actingAs($user)->get(route('verification.notice'))->assertOk()
@@ -143,6 +145,7 @@ test('resending verification is rate limited', function (): void {
 });
 
 test('resending verification shows polite success feedback for browser requests', function (): void {
+    app()->setLocale('pt_BR');
     Notification::fake();
     $user = User::factory()->unverified()->create();
     $this->actingAs($user)->from(route('verification.notice'))

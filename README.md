@@ -1,6 +1,6 @@
 # Hotwire Starter
 
-A Laravel 13 starter with [Hotwire](https://hotwire.emaia.dev) (Turbo and Stimulus), Blade, Tailwind CSS, and Fortify authentication with email verification and two-factor authentication. The default UI language is Brazilian Portuguese.
+A Laravel 13 starter with [Hotwire](https://hotwire.emaia.dev) (Turbo and Stimulus), Blade, Tailwind CSS, and Fortify authentication with email verification and two-factor authentication.
 
 ## Quick start
 
