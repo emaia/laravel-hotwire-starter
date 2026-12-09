@@ -10,7 +10,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "emaia/laravel-hotwire": "^0.91.0",
+        "emaia/laravel-hotwire": "^0.94.0",
         "laravel/fortify": "^1.37",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0"
