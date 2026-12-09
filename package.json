@@ -18,7 +18,7 @@
         "@floating-ui/dom": "^1.8.0",
         "@hotwired/stimulus": "https://github.com/emaia/laravel-hotwire/releases/download/stimulus-f45f6138ea0e/hotwired-stimulus-f45f6138ea0e.tgz",
         "@hotwired/turbo": "https://github.com/emaia/laravel-hotwire/releases/download/turbo-5350970b085d/hotwired-turbo-5350970b085d.tgz",
-        "@playwright/test": "^1.65.0",
+        "@playwright/test": "^1.65.2",
         "@tailwindcss/vite": "^4.0.0",
         "@tiptap/core": "3.31.3",
         "@tiptap/extension-link": "3.31.3",
