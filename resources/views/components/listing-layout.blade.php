@@ -13,7 +13,7 @@
         @if ($filtersLayout === 'toolbar')
             <section
                 aria-label="{{ $filtersLabel ?? __('Search and filters') }}"
-                class="bg-card text-card-foreground min-w-0 rounded-xl border p-4"
+                class="min-w-0 rounded-xl border bg-card p-4 text-card-foreground"
                 data-listing-filters
             >
                 {{ $filters }}
@@ -21,10 +21,10 @@
         @else
             <details
                 @if ($filtersOpen) open @endif
-                class="bg-card text-card-foreground min-w-0 rounded-xl border"
+                class="min-w-0 rounded-xl border bg-card text-card-foreground"
                 data-listing-filters
             >
-                <summary class="focus-visible:ring-ring cursor-pointer rounded-xl p-4 font-semibold focus-visible:ring-2 focus-visible:outline-none">
+                <summary class="cursor-pointer rounded-xl p-4 font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
                     {{ $filtersLabel ?? __('Search and filters') }}
                 </summary>
                 <div class="border-t p-4">{{ $filters }}</div>

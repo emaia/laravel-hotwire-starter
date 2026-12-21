@@ -23,7 +23,7 @@
         <header class="flex flex-col gap-2">
             <h1 class="text-2xl font-semibold tracking-tight">{{ $title }}</h1>
             @if ($description)
-                <p class="text-muted-foreground text-sm">{{ $description }}</p>
+                <p class="text-sm text-muted-foreground">{{ $description }}</p>
             @endif
         </header>
         <div class="flex max-w-xl min-w-0 flex-col gap-6">
@@ -51,7 +51,7 @@
             <x-auth.feedback :inline-errors="$inlineErrors" />
             {{ $slot }}
             @isset($footer)
-                <div class="text-muted-foreground text-sm">{{ $footer }}</div>
+                <div class="text-sm text-muted-foreground">{{ $footer }}</div>
             @endisset
         </div>
     </section>

@@ -10,7 +10,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-background text-foreground min-h-svh antialiased">
+<body class="min-h-svh bg-background text-foreground antialiased">
     <div class="mx-auto flex min-h-svh max-w-5xl flex-col gap-12 px-6 py-6 md:gap-20 md:px-10">
         <header class="flex flex-wrap items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="font-semibold tracking-tight">{{ config('app.name') }}</a>
@@ -43,12 +43,13 @@
             </nav>
         </header>
         <main class="flex-1">{{ $slot }}</main>
-        <footer class="text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t py-6 text-sm">
+        <footer class="flex flex-wrap items-center justify-between gap-3 border-t py-6 text-sm text-muted-foreground">
             <span>{{ __('Built with Laravel, Blade and Hotwire.') }}</span>
             <a href="https://hotwire.emaia.dev/theming" class="underline-offset-4 hover:underline">
                 {{ __('Make it your own') }}
             </a>
         </footer>
     </div>
+    <hw:toaster position="top-end" submit-failures />
 </body>
 </html>

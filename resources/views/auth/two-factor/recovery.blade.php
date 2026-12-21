@@ -5,7 +5,7 @@
 >
     <div class="flex flex-col gap-6" data-turbo-temporary>
         <ul
-            class="bg-muted grid gap-2 rounded-md p-4 font-mono text-sm sm:grid-cols-2"
+            class="grid gap-2 rounded-md bg-muted p-4 font-mono text-sm sm:grid-cols-2"
             aria-label="{{ __('Your recovery codes') }}"
         >
             @foreach ($codes as $code)
@@ -22,7 +22,7 @@
         >
             <hw:field.group>
                 <h2 class="font-medium">{{ __('Generate new recovery codes') }}</h2>
-                <p class="text-muted-foreground text-sm">
+                <p class="text-sm text-muted-foreground">
                     {{ __('This invalidates all previous recovery codes and signs out other sessions.') }}
                 </p>
                 @include('auth.two-factor._proof')

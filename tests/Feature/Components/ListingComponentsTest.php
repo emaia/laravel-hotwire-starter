@@ -28,6 +28,10 @@ test('pagination preserves the search and display options in its links', functio
         ->assertSee('filters_layout=toolbar', false)
         ->assertSee('pagination_layout=split', false)
         ->assertSee('data-turbo-frame="listing-results"', false)
+        ->assertSee('data-display="responsive"', false)
+        ->assertSee('data-layout="compact"', false)
+        ->assertSee('data-slot="pagination-summary"', false)
+        ->assertSee('Página 2 de 2')
         ->assertSee('aria-label="Página anterior"', false)
         ->assertSee('aria-label="Próxima página"', false);
 });
@@ -74,7 +78,8 @@ test('listing components remain usable in English', function (): void {
     app()->setLocale('en');
 
     $this->get('/_test/listings')->assertOk()
-        ->assertSee('Search and filters')->assertSee('Apply filters')->assertSee('1–5 of 28 results');
+        ->assertSee('Search and filters')->assertSee('Apply filters')->assertSee('1–5 of 28 results')
+        ->assertSee('Page 1 of 6')->assertSee('aria-label="Next page"', false);
 });
 
 test('a listing without filters keeps the content and caller attributes', function (): void {

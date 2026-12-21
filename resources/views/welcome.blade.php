@@ -5,7 +5,7 @@
             <h1 class="text-4xl font-semibold tracking-tight text-balance md:text-6xl">
                 {{ __('Your next idea. Built with Blade.') }}
             </h1>
-            <p class="text-muted-foreground max-w-2xl text-lg leading-relaxed text-pretty">
+            <p class="max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">
                 {{ __('A starter kit for reactive Laravel apps. Keep your routes, render HTML on the server, and add JavaScript only where you need it.') }}
             </p>
             <div class="flex flex-wrap gap-3">
@@ -24,7 +24,7 @@
                     <hw:card.description>{{ __('Build the interface, not the plumbing.') }}</hw:card.description>
                 </hw:card.header>
                 <hw:card.content>
-                    <p class="text-muted-foreground text-sm leading-relaxed">
+                    <p class="text-sm leading-relaxed text-muted-foreground">
                         {{ __('Forms, dialogs and feedback that work with Laravel validation and your theme from the start.') }}
                     </p>
                 </hw:card.content>
@@ -45,7 +45,7 @@
                     <hw:card.description>{{ __('Fast navigation. Server-rendered HTML.') }}</hw:card.description>
                 </hw:card.header>
                 <hw:card.content>
-                    <p class="text-muted-foreground text-sm leading-relaxed">
+                    <p class="text-sm leading-relaxed text-muted-foreground">
                         {{ __('Use Drive, Frames and Streams to update pages without maintaining a separate frontend application.') }}
                     </p>
                 </hw:card.content>
@@ -66,7 +66,7 @@
                     <hw:card.description>{{ __('Small behaviors. Loaded on demand.') }}</hw:card.description>
                 </hw:card.header>
                 <hw:card.content>
-                    <p class="text-muted-foreground text-sm leading-relaxed">
+                    <p class="text-sm leading-relaxed text-muted-foreground">
                         {{ __('Add focused interactions with HTML attributes and lazy-loaded controllers. Extend only what your app needs.') }}
                     </p>
                 </hw:card.content>
