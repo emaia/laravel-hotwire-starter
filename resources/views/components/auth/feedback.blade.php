@@ -5,8 +5,7 @@
 @endphp
 
 @if (session('status'))
-    {{-- Keep success feedback polite; the alert component fixes its root role to alert. --}}
-    <div data-slot="alert" data-variant="default" role="status" data-turbo-temporary>
+    <hw:alert role="status" data-turbo-temporary>
         <hw:alert.title>
             {{
                 match (session('status')) {
@@ -21,10 +20,10 @@
                 }
             }}
         </hw:alert.title>
-    </div>
+    </hw:alert>
 @endif
 @if ($formErrors->isNotEmpty())
-    <div class="text-destructive flex flex-col gap-1 text-sm" role="alert" data-turbo-temporary>
+    <div class="flex flex-col gap-1 text-sm text-destructive" role="alert" data-turbo-temporary>
         @foreach ($formErrors as $error)
             <p>{{ $error }}</p>
         @endforeach

@@ -12,7 +12,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-background text-foreground min-h-svh antialiased">
+<body class="min-h-svh bg-background text-foreground antialiased">
     <hw:sidebar.provider>
         <hw:sidebar collapsible="icon" variant="inset">
             <hw:sidebar.header>
@@ -21,7 +21,7 @@
                         <hw:icon name="app-window" class="size-6 shrink-0" aria-hidden="true" />
                         <span class="grid min-w-0 text-left text-sm leading-tight">
                             <span class="truncate font-semibold">{{ config('app.name') }}</span>
-                            <span class="text-muted-foreground truncate text-xs">{{ __('Starter kit') }}</span>
+                            <span class="truncate text-xs text-muted-foreground">{{ __('Starter kit') }}</span>
                         </span>
                     </span>
                     <x-slot:icon>
@@ -79,7 +79,7 @@
                                     <hw:avatar :name="auth()->user()->name" />
                                     <span class="pointer-events-none grid min-w-0 flex-1 text-left text-sm leading-tight">
                                         <span class="truncate font-medium">{{ auth()->user()->name }}</span>
-                                        <span class="text-muted-foreground truncate text-xs">
+                                        <span class="truncate text-xs text-muted-foreground">
                                             {{ auth()->user()->email }}
                                         </span>
                                     </span>
@@ -139,7 +139,7 @@
         <hw:sidebar.inset class="min-w-0">
             <header
                 data-dashboard-topbar
-                class="border-sidebar-border/50 flex h-16 shrink-0 items-center gap-2 border-b px-4 transition-[width,height] ease-linear md:group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
+                class="flex h-16 shrink-0 items-center gap-2 border-b border-sidebar-border/50 px-4 transition-[width,height] ease-linear md:group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
             >
                 <hw:sidebar.trigger :label="__('Toggle sidebar')" />
                 <div class="min-w-0 flex-1">
@@ -185,6 +185,6 @@
             </div>
         </x-slot:loading_template>
     </hw:modal>
-    <hw:toaster position="top-end" :flash="$flashToasts" />
+    <hw:toaster position="top-end" :flash="$flashToasts" submit-failures />
 </body>
 </html>

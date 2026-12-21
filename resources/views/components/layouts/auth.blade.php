@@ -28,9 +28,10 @@
                 </hw:card.content>
             </hw:card>
             @isset($footer)
-                <div class="text-muted-foreground text-center text-sm">{{ $footer }}</div>
+                <div class="text-center text-sm text-muted-foreground">{{ $footer }}</div>
             @endisset
         </div>
     </main>
+    <hw:toaster position="top-end" submit-failures />
 </body>
 </html>

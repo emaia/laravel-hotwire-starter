@@ -25,7 +25,7 @@
             </label>
             <x-auth.submit-button :label="__('Log in')" class="w-full" />
             @if (Route::has('register'))
-                <p class="text-muted-foreground text-center text-sm">
+                <p class="text-center text-sm text-muted-foreground">
                     {{ __("Don't have an account?") }}
                     <a href="{{ route('register') }}" class="text-foreground underline underline-offset-4">
                         {{ __('Sign up') }}

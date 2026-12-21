@@ -40,6 +40,38 @@ test('public authentication forms include a csrf token', function (string $route
     $this->get(route($route))->assertOk()->assertSee('name="_token"', false);
 })->with(['login', 'register', 'password.request']);
 
+test('authentication submit buttons use the package busy state', function (): void {
+    $response = $this->get(route('login'))->assertOk();
+
+    $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+    $button = $document->querySelector('form button[type="submit"]');
+
+    expect($button?->getAttribute('data-busy-layout'))->toBe('auto');
+    expect($button?->querySelector('[data-button-spinner]'))->not->toBeNull();
+    $response->assertDontSee('form-busy', false);
+});
+
+test('every layout reports submissions Turbo cannot complete through the toaster', function (string $route, bool $authenticated): void {
+    if ($authenticated) {
+        $this->actingAs(User::factory()->create());
+    }
+
+    $response = $this->get(route($route))->assertOk();
+
+    $document = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR);
+    $toaster = $document->querySelector('[data-controller="toaster"]');
+
+    expect($toaster?->getAttribute('data-toaster-submit-failures-value'))->toBe('true');
+    expect($toaster?->getAttribute('data-toaster-submit-failure-title-value'))->toBe('Could not send');
+    expect($toaster?->getAttribute('data-toaster-submit-failure-message-value'))->toBe('Check your connection and try again.');
+    $response->assertDontSee('data-controller="submit-failure"', false);
+})->with([
+    'auth layout' => ['login', false],
+    'app layout' => ['home', true],
+    'dashboard layout' => ['dashboard', true],
+    'settings layout' => ['account.profile.edit', true],
+]);
+
 test('invalid credentials appear once and are associated with the email field', function (): void {
     $response = $this->followingRedirects()->from(route('login'))->post(route('login.store'), [
         'email' => 'unknown@example.test',

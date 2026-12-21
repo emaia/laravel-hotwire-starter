@@ -21,7 +21,7 @@
         @if ($user->two_factor_confirmed_at !== null)
             <section class="flex flex-col gap-4">
                 <h2 class="font-medium">{{ __('Two-factor authentication is enabled') }}</h2>
-                <p class="text-muted-foreground text-sm">
+                <p class="text-sm text-muted-foreground">
                     {{ __('Your next login will require a code from your app or a recovery code.') }}
                 </p>
                 <hw:button as="a" :href="route('two-factor.recovery')" variant="outline" data-turbo-prefetch="false">
@@ -31,7 +31,7 @@
             <hw:separator />
             <section class="flex flex-col gap-4">
                 <h2 class="font-medium">{{ __('Disable two-factor authentication') }}</h2>
-                <p class="text-muted-foreground text-sm">
+                <p class="text-sm text-muted-foreground">
                     {{ __('Confirm possession of your authenticator. Other sessions will be signed out.') }}
                 </p>
                 <hw:form :action="route('two-factor.disable')" method="DELETE" frame="_top" error-focus error-scroll>
@@ -45,13 +45,13 @@
             <section class="flex flex-col gap-4">
                 <h2 class="font-medium">{{ __('1. Add this account to your authenticator') }}</h2>
                 <div
-                    class="bg-background w-fit max-w-full overflow-hidden rounded-lg border p-4"
+                    class="w-fit max-w-full overflow-hidden rounded-lg border bg-background p-4"
                     role="img"
                     aria-label="{{ __('Authenticator setup QR code') }}"
                 >
                     {!! $qrCode !!}
                 </div>
-                <p class="text-muted-foreground text-sm">
+                <p class="text-sm text-muted-foreground">
                     {{ __('Scan the QR code or enter this setup key manually:') }}
                 </p>
                 {{-- prettier-ignore --}}
@@ -77,7 +77,7 @@
                 <x-auth.submit-button :label="__('Cancel setup')" variant="outline" class="w-full" />
             </hw:form>
         @else
-            <p class="text-muted-foreground text-sm">
+            <p class="text-sm text-muted-foreground">
                 {{ __('Use any TOTP-compatible app. You will also receive recovery codes to keep somewhere safe.') }}
             </p>
             <hw:form :action="route('two-factor.enable')" method="POST" frame="_top">

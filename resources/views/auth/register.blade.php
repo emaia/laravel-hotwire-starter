@@ -28,7 +28,7 @@
                 <hw:input type="password" autocomplete="new-password" :old="false" required />
             </hw:field>
             <x-auth.submit-button :label="__('Create account')" class="w-full" />
-            <p class="text-muted-foreground text-center text-sm">
+            <p class="text-center text-sm text-muted-foreground">
                 {{ __('Already have an account?') }}
                 <a href="{{ route('login') }}" class="text-foreground underline underline-offset-4">
                     {{ __('Log in') }}
